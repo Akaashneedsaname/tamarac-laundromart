@@ -8,7 +8,7 @@
     "short_name": "",
     "tagline": "",
     "phone": "(754) 223-4119",
-    "email": "",
+    "email": "tamaraclaundromart@gmail.com",
     "street": "4111 W Commercial Blvd",
     "city": "Tamarac",
     "state": "FL",
@@ -23,13 +23,13 @@
     "site_url": "https://tamaraclaundromart.com",
     "hours": [
       {
-        "days": "Sun – Thu",
+        "days": "Mon – Thu",
         "open": "7am",
         "close": "11pm",
         "last_wash": "10pm"
       },
       {
-        "days": "Fri & Sat",
+        "days": "Fri, Sat & Sun",
         "open": "Open 24 hours",
         "close": "",
         "last_wash": ""

@@ -367,7 +367,7 @@ def local_business_schema():
         "email": B["email"] or None,
         "url": B["site_url"] or None,
         "logo": (B["site_url"].rstrip("/") + "/assets/img/logo-mark-512.png") if B["site_url"] else None,
-        "image": (B["site_url"].rstrip("/") + "/assets/img/storefront.jpg") if B["site_url"] else None,
+        "image": (B["site_url"].rstrip("/") + "/assets/img/interior-center.jpg") if B["site_url"] else None,
         "address": {
             "@type": "PostalAddress",
             "streetAddress": B["street"] or None,
@@ -423,7 +423,7 @@ def page(path, title, desc, body, schemas=None, contact=True, body_class=""):
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{esc(site)}/assets/img/storefront.jpg">
+<meta property="og:image" content="{esc(site)}/assets/img/interior-center.jpg">
 <meta name="theme-color" content="#0E5566">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -538,13 +538,13 @@ def testimonials_slider():
 
 
 SERVICES = [
-    ("Self Service Laundry", "/self-service-laundry/", "store-3.jpg",
+    ("Self Service Laundry", "/self-service-laundry/", "interior-entrance.jpg",
      "Spacious, spotless and packed with modern washers and dryers."),
     ("Wash &amp; Fold", "/wash-and-fold/", "folded.jpg",
      "Drop off your laundry and pick it up clean, fresh and neatly folded."),
     ("Pickup &amp; Delivery", "/pickup-and-delivery/", "van.jpg",
      "We collect your laundry from your door and bring it back ready to wear."),
-    ("Commercial Laundry", "/commercial-laundry/", "towels.jpg",
+    ("Commercial Laundry", "/commercial-laundry/", "interior-dryers.jpg",
      "Reliable, high-volume laundry service for local businesses of every size."),
 ]
 
@@ -799,7 +799,7 @@ def build_pages():
     </div>
     <div class="home-hero-media">
       <figure class="hero-photo">
-        {img("storefront.jpg", "Tamarac Laundromart storefront at 4111 W Commercial Blvd", "cover", eager=True)}
+        {img("interior-center.jpg", "Inside Tamarac Laundromart: rows of washers and dryers with folding tables down the middle", "cover", eager=True)}
       </figure>
     </div>
   </div>
@@ -807,7 +807,7 @@ def build_pages():
 {brand_banner()}
 {image_text(f"A clean, bright laundromat in {CITY()}",
             f"<p>{NAME()} keeps laundry day simple. Our store is spotless, our machines are modern and well maintained, and our team is always ready to help, so you can get in, get it done and get on with your day.</p>",
-            "store-2.jpg", alt="Row of washers at Tamarac Laundromart",
+            "washers-row.jpg", alt="Row of Speed Queen washers at Tamarac Laundromart",
             buttons=[("About Us", "/about-us/", "btn-outline")])}
 {testimonials_slider() if SHOW_REVIEWS else ""}
 {image_text("Spend your free time on anything but laundry",
@@ -816,7 +816,7 @@ def build_pages():
             buttons=[("Explore Wash &amp; Fold", "/wash-and-fold/", "btn-primary")])}
 {image_text("Door-to-door service, on your schedule",
             "<p>Book a pickup online, leave your bag out and get it back clean and folded. It is the easiest way to keep up with laundry.</p>",
-            "van.jpg", alt="Delivery van",
+            "van.jpg", alt="Tamarac Laundromart pickup and delivery van",
             buttons=[order_btn, ("How It Works", "/pickup-and-delivery/", "btn-outline")])}
 {service_cards()}'''
     add("/", f"Laundromat, Wash & Fold and Pickup & Delivery in {CITY_T()}",
@@ -826,11 +826,14 @@ def build_pages():
     # Self service ------------------------------------------------------------
     ss = (hero(f"Self-Service Laundry in {CITY()}",
                "Clean, bright and full of modern machines, so you can get in, get done and get on with your day.",
-               "store-3.jpg", [("Get Directions", esc(directions_url()), "btn-primary")])
+               "interior-entrance.jpg", [("Get Directions", esc(directions_url()), "btn-primary")])
           + brand_banner()
-          + gallery("Take a look inside", [("store-3.jpg", "Rows of washers at Tamarac Laundromart"), ("store-4.jpg", "Dryers and entrance area"),
-                                          ("store-1.jpg", "Washers along the wall"), ("store-2.jpg", "Row of front-load washers"),
-                                          ("storefront.jpg", "Tamarac Laundromart storefront")]))
+          + gallery("Take a look inside", [("interior-center.jpg", "Washers, dryers and folding tables at Tamarac Laundromart"),
+                                          ("interior-entrance.jpg", "Bill changers and stacked dryers by the entrance"),
+                                          ("washers-row.jpg", "Row of Speed Queen washers"),
+                                          ("interior-dryers.jpg", "Stacked dryers and the main aisle"),
+                                          ("lounge.jpg", "Customer lounge with sofas, TV and fireplace"),
+                                          ("interior-tables.jpg", "Folding tables and laundry carts")]))
     add("/self-service-laundry/", f"Self-Service Laundry in {CITY_T()}",
         f"Modern self-service laundromat in {CITY_T()} with modern washers and dryers.", ss)
 
@@ -840,9 +843,9 @@ def build_pages():
                "folded.jpg", [order_btn, ("Wash &amp; Fold FAQs", "/about-us/faq/", "btn-outline")])
           + image_text("Washed, dried and folded with care",
                        "<p>We wash, dry and neatly fold every order for you. If you have any specific instructions, just ask and we will take them into account.</p>",
-                       "store-1.jpg", alt="Washers at Tamarac Laundromart", tone="tone-soft")
-          + gallery("Sorted, washed and folded", [("folded.jpg", "Folded laundry"), ("store-2.jpg", "Inside Tamarac Laundromart"),
-                                                  ("towels.jpg", "Folded towels"), ("store-4.jpg", "Dryers at Tamarac Laundromart")])
+                       "interior-tables.jpg", alt="Folding tables at Tamarac Laundromart", tone="tone-soft")
+          + gallery("Sorted, washed and folded", [("folded.jpg", "Folded laundry"), ("interior-tables.jpg", "Folding tables at Tamarac Laundromart"),
+                                                  ("washers-row.jpg", "Washers at Tamarac Laundromart"), ("interior-dryers.jpg", "Dryers at Tamarac Laundromart")])
           # "At a glance" list: edit the wording in site.json > policies; layout is .glance in styles.css
           + f'''<section class="section glance"><div class="container">
   <h2 class="center">Wash &amp; fold at a glance</h2>
@@ -866,9 +869,9 @@ def build_pages():
                        "folded.jpg", alt="Folded laundry")
           + image_text("Set it and forget it",
                        "<p>Choose weekly or every-other-week pickups and your laundry is handled automatically. Pause or skip any time.</p>",
-                       "store-2.jpg", reverse=True, alt="Inside Tamarac Laundromart", tone="tone-soft")
-          + gallery("Door-to-door laundry service", [("van.jpg", "Delivery van"), ("folded.jpg", "Folded laundry"),
-                                                     ("towels.jpg", "Folded towels")])
+                       "washers-row.jpg", reverse=True, alt="Washers at Tamarac Laundromart", tone="tone-soft")
+          + gallery("Door-to-door laundry service", [("van.jpg", "Tamarac Laundromart delivery van"), ("folded.jpg", "Folded laundry"),
+                                                     ("interior-center.jpg", "Inside Tamarac Laundromart")])
           + area_cta())
     add("/pickup-and-delivery/", f"Laundry Pickup & Delivery in {CITY_T()}",
         f"Laundry pickup and delivery in {CITY_T()} and nearby areas. Schedule online with {NAME_T()}.", pd)
@@ -876,7 +879,7 @@ def build_pages():
     # Commercial ------------------------------------------------------------------
     com = (hero(f"Commercial Laundry Service in {CITY()}",
                 "Dependable, high-volume laundry for businesses that cannot afford downtime.",
-                "towels.jpg", [("Call " + need(B["phone"], "Phone"), tel_href(), "btn-accent")])
+                "interior-dryers.jpg", [("Call " + need(B["phone"], "Phone"), tel_href(), "btn-accent")])
            + action_text("For businesses", "Laundry service that keeps up with your business",
                          f"<p>From towels and linens to uniforms and aprons, we handle recurring commercial laundry with consistent quality and on-time pickup and delivery.</p><p>We work with {pol('commercial_clients', 'Commercial Client Types')}</p>",
                          [("Call " + need(B["phone"], "Phone"), tel_href(), "btn-accent"),
@@ -930,28 +933,28 @@ def build_pages():
         add(f'/blog/{p["slug"]}/', p["title"], p["excerpt"], body, schemas=[schema])
 
     # About ----------------------------------------------------------------------------
-    about = (hero(f"Modern laundry for busy {CITY()} lives", f"Get to know the team behind {NAME()}.", "store-4.jpg",
+    about = (hero(f"Modern laundry for busy {CITY()} lives", f"Get to know the team behind {NAME()}.", "lounge-2.jpg",
                   [("Contact Us", "/about-us/contact-us/", "btn-primary")])
              + image_text("Our story",
                           f"<p>{NAME()} is built on a simple idea: laundry should be easy, and a laundromat should be a place you actually like visiting.</p>"
                           f"<p>We keep our store clean and bright, our machines modern and well maintained, and our service friendly, so every visit is quick and stress-free for our {CITY()} neighbors.</p>"
                           "<p>Whether you wash your own clothes with us, drop them off or have them picked up, you get a team that cares about doing it right.</p>",
-                          "store-3.jpg", alt="Rows of washers at Tamarac Laundromart")
+                          "interior-center.jpg", alt="Rows of washers at Tamarac Laundromart")
              + image_text("What we care about",
                           "<ul class='check-list'><li>A spotless, well-lit, comfortable store</li><li>Machines that work, every time</li><li>Careful handling of every order</li><li>Friendly, helpful service</li></ul>",
-                          "towels.jpg", reverse=True, tone="tone-soft", alt="Folded towels")
+                          "washers-row.jpg", reverse=True, tone="tone-soft", alt="Washers at Tamarac Laundromart")
              + service_cards("How we can help")
              + latest_posts())
     add("/about-us/", "About Us", f"Learn about {NAME_T()}, a laundromat in {CITY_T()}.", about)
 
-    contact = (hero("Contact Us", "Questions about our services or an order? We are happy to help.", "store-1.jpg")
+    contact = (hero("Contact Us", "Questions about our services or an order? We are happy to help.", "interior-entrance.jpg")
                + form_section("Still have questions?", "Get in touch", contact_form(),
                               f"<p>Send us a message and we will reply as soon as we can, or call us at <a href='{tel_href()}'>{need(B['phone'], 'Phone')}</a>.</p>"
                               + (f"<p>Email: <a href='mailto:{esc(B['email'])}'>{esc(B['email'])}</a></p>" if B['email'] else "")))
     add("/about-us/contact-us/", "Contact Us", f"Contact {NAME_T()} in {CITY_T()}.", contact)
 
     faq = hero("Frequently Asked Questions", "Answers to the questions we hear most. Cannot find yours? Just ask.",
-               "store-2.jpg", [("Contact Us", "/about-us/contact-us/", "btn-primary")]) + faq_html()
+               "interior-tables.jpg", [("Contact Us", "/about-us/contact-us/", "btn-primary")]) + faq_html()
     add("/about-us/faq/", "Frequently Asked Questions",
         f"Answers to common questions about self-service laundry, wash & fold, pickup & delivery and commercial laundry at {NAME_T()}.",
         faq, schemas=[faq_schema()])

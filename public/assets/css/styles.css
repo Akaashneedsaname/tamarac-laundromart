@@ -464,3 +464,22 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Scan-to-review band with the free dryer offer (review_offer() in build.py) */
+.review-offer { background: var(--blue); color: #fff; }
+.review-offer-inner { display: grid; grid-template-columns: 1fr auto; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.review-offer h2 { color: #fff; font-size: clamp(2rem, 4vw, 2.9rem); max-width: 13em; margin: 0 0 16px; }
+.review-offer-text > p { color: rgba(255, 255, 255, .86); max-width: 34em; font-size: 1.08rem; }
+.review-kicker { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--sun); color: var(--ink) !important;
+  font: 800 .85rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.review-link { margin-top: 8px; }
+.review-offer .review-terms { font-size: .85rem; color: rgba(255, 255, 255, .65); margin: 18px 0 0; }
+.review-qr { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 18px 14px; background: #fff; border-radius: var(--r-panel);
+  border: 6px solid var(--sun); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55); transform: rotate(2deg); text-decoration: none; transition: transform .2s; }
+.review-qr:hover { transform: rotate(0deg) scale(1.02); }
+.review-qr img { width: 225px; height: 225px; } /* 5px per QR module keeps it crisp */
+.review-qr span { font: 800 1.1rem/1 var(--display); color: var(--blue); letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .review-offer-inner { grid-template-columns: 1fr; justify-items: start; }
+  .review-qr { justify-self: center; transform: none; }
+}

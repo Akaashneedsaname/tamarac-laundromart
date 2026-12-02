@@ -485,6 +485,29 @@ def brand_banner():
 </section>'''
 
 
+def review_offer():
+    """Scan-to-review band with the free dryer cycle offer. QR image: assets/img/review-qr.svg."""
+    url = B["social"].get("google_reviews")
+    if not url:
+        return ""
+    return f'''
+<section class="section review-offer">
+  <div class="container review-offer-inner">
+    <div class="review-offer-text">
+      <p class="review-kicker">Free dry on us</p>
+      <h2>Leave us a review, get a free dryer cycle</h2>
+      <p>Scan the code with your phone camera and share your honest experience on Google. Show your posted review to our staff and your next dry is on us.</p>
+      <a class="btn btn-accent review-link" href="{esc(url)}" target="_blank" rel="noopener">Leave a Google Review</a>
+      <p class="review-terms">One free dryer cycle per customer, redeemed in store.</p>
+    </div>
+    <a class="review-qr" href="{esc(url)}" target="_blank" rel="noopener" aria-label="Leave a Google review for {esc(NAME_T())}">
+      <img src="/assets/img/review-qr.svg" alt="QR code to leave a Google review" width="225" height="225" loading="lazy">
+      <span>Scan me</span>
+    </a>
+  </div>
+</section>'''
+
+
 def image_text(title, body, image, reverse=False, buttons=None, alt="", tone=""):
     btns = ""
     if buttons:
@@ -805,6 +828,7 @@ def build_pages():
   </div>
 </section>
 {brand_banner()}
+{review_offer()}
 {image_text(f"A clean, bright laundromat in {CITY()}",
             f"<p>{NAME()} keeps laundry day simple. Our store is spotless, our machines are modern and well maintained, and our team is always ready to help, so you can get in, get it done and get on with your day.</p>",
             "washers-row.jpg", alt="Row of Speed Queen washers at Tamarac Laundromart",
@@ -828,6 +852,7 @@ def build_pages():
                "Clean, bright and full of modern machines, so you can get in, get done and get on with your day.",
                "interior-entrance.jpg", [("Get Directions", esc(directions_url()), "btn-primary")])
           + brand_banner()
+          + review_offer()
           + gallery("Take a look inside", [("interior-center.jpg", "Washers, dryers and folding tables at Tamarac Laundromart"),
                                           ("interior-entrance.jpg", "Bill changers and stacked dryers by the entrance"),
                                           ("washers-row.jpg", "Row of Speed Queen washers"),
@@ -950,7 +975,8 @@ def build_pages():
     contact = (hero("Contact Us", "Questions about our services or an order? We are happy to help.", "interior-entrance.jpg")
                + form_section("Still have questions?", "Get in touch", contact_form(),
                               f"<p>Send us a message and we will reply as soon as we can, or call us at <a href='{tel_href()}'>{need(B['phone'], 'Phone')}</a>.</p>"
-                              + (f"<p>Email: <a href='mailto:{esc(B['email'])}'>{esc(B['email'])}</a></p>" if B['email'] else "")))
+                              + (f"<p>Email: <a href='mailto:{esc(B['email'])}'>{esc(B['email'])}</a></p>" if B['email'] else ""))
+               + review_offer())
     add("/about-us/contact-us/", "Contact Us", f"Contact {NAME_T()} in {CITY_T()}.", contact)
 
     faq = hero("Frequently Asked Questions", "Answers to the questions we hear most. Cannot find yours? Just ask.",

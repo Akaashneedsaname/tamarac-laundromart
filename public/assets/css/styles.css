@@ -483,3 +483,17 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
   .review-offer-inner { grid-template-columns: 1fr; justify-items: start; }
   .review-qr { justify-self: center; transform: none; }
 }
+
+/* Home page sliding photo strip (photo_marquee() in build.py) */
+.photo-marquee { overflow: hidden; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; gap: 20px; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item { flex: none; width: clamp(240px, 28vw, 380px); aspect-ratio: 4 / 3; border-radius: var(--r-panel); overflow: hidden; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 10px)); } }
+.marquee-cta { margin-top: 36px; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}

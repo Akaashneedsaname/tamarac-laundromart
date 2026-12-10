@@ -508,6 +508,21 @@ def review_offer():
 </section>'''
 
 
+def photo_marquee(title, images):
+    """Auto-scrolling strip of store photos (home page). The list is doubled so the loop is seamless."""
+    def items(hidden):
+        aria = ' aria-hidden="true"' if hidden else ""
+        return "".join(f'<li class="marquee-item"{aria}>{img(i, "" if hidden else a, "cover", eager=True)}</li>' for i, a in images)
+    return f'''
+<section class="section photo-marquee">
+  <div class="container"><div class="section-head center"><h2>{title}</h2></div></div>
+  <div class="marquee" role="region" aria-label="{title}">
+    <ul class="marquee-track">{items(False)}{items(True)}</ul>
+  </div>
+  <div class="container center marquee-cta"><a class="btn btn-outline" href="/self-service-laundry/">See more of our store</a></div>
+</section>'''
+
+
 def image_text(title, body, image, reverse=False, buttons=None, alt="", tone=""):
     btns = ""
     if buttons:
@@ -845,7 +860,18 @@ def build_pages():
             "<p>Book a pickup online, leave your bag out and get it back clean and folded. It is the easiest way to keep up with laundry.</p>",
             "van.jpg", reverse=True, alt="Tamarac Laundromart pickup and delivery van",
             buttons=[order_btn, ("How It Works", "/pickup-and-delivery/", "btn-outline")])}
-{service_cards()}'''
+{service_cards()}
+{photo_marquee("Take a peek inside", [
+    ("interior-center.jpg", "Washers, dryers and folding tables"),
+    ("lounge-seating.jpg", "Customer lounge with sofas and TV"),
+    ("washers-row.jpg", "Row of Speed Queen washers"),
+    ("front-counter.jpg", "Front counter with laundry supplies"),
+    ("interior-dryers.jpg", "Stacked dryers along the main aisle"),
+    ("lounge.jpg", "Lounge with TV and fireplace"),
+    ("interior-entrance.jpg", "Bill changers and dryers by the entrance"),
+    ("interior-tables.jpg", "Folding tables and laundry carts"),
+    ("front-counter-2.jpg", "Drop-off and pickup counter"),
+])}'''
     add("/", f"Laundromat, Wash & Fold and Pickup & Delivery in {CITY_T()}",
         f"{NAME_T()} offers self-service laundry, wash & fold and laundry pickup & delivery in {CITY_T()}.",
         home, body_class="is-home")

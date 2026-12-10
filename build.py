@@ -833,14 +833,17 @@ def build_pages():
             f"<p>{NAME()} keeps laundry day simple. Our store is spotless, our machines are modern and well maintained, and our team is always ready to help, so you can get in, get it done and get on with your day.</p>",
             "washers-row.jpg", alt="Row of Speed Queen washers at Tamarac Laundromart",
             buttons=[("About Us", "/about-us/", "btn-outline")])}
+{image_text("Relax in our lounge while you wait",
+            "<p>No need to stand around while your laundry runs. Take a seat on our sofas, catch a show on the TV and let the machines do the work.</p>",
+            "lounge-seating.jpg", reverse=True, tone="tone-soft", alt="Customer lounge with leather sofas and a big-screen TV at Tamarac Laundromart")}
 {testimonials_slider() if SHOW_REVIEWS else ""}
 {image_text("Spend your free time on anything but laundry",
             "<p>Our wash &amp; fold and pickup &amp; delivery services take the whole chore off your plate. We sort, wash, dry and fold everything with care, then have it ready when you are.</p>",
-            "folded.jpg", reverse=True, tone="tone-soft", alt="Folded laundry",
+            "folded.jpg", alt="Folded laundry",
             buttons=[("Explore Wash &amp; Fold", "/wash-and-fold/", "btn-primary")])}
 {image_text("Door-to-door service, on your schedule",
             "<p>Book a pickup online, leave your bag out and get it back clean and folded. It is the easiest way to keep up with laundry.</p>",
-            "van.jpg", alt="Tamarac Laundromart pickup and delivery van",
+            "van.jpg", reverse=True, alt="Tamarac Laundromart pickup and delivery van",
             buttons=[order_btn, ("How It Works", "/pickup-and-delivery/", "btn-outline")])}
 {service_cards()}'''
     add("/", f"Laundromat, Wash & Fold and Pickup & Delivery in {CITY_T()}",
@@ -857,7 +860,9 @@ def build_pages():
                                           ("interior-entrance.jpg", "Bill changers and stacked dryers by the entrance"),
                                           ("washers-row.jpg", "Row of Speed Queen washers"),
                                           ("interior-dryers.jpg", "Stacked dryers and the main aisle"),
+                                          ("lounge-seating.jpg", "Leather sofas in the customer lounge"),
                                           ("lounge.jpg", "Customer lounge with sofas, TV and fireplace"),
+                                          ("front-counter-2.jpg", "Front counter for drop-off and pickup"),
                                           ("interior-tables.jpg", "Folding tables and laundry carts")]))
     add("/self-service-laundry/", f"Self-Service Laundry in {CITY_T()}",
         f"Modern self-service laundromat in {CITY_T()} with modern washers and dryers.", ss)
@@ -868,7 +873,7 @@ def build_pages():
                "folded.jpg", [order_btn, ("Wash &amp; Fold FAQs", "/about-us/faq/", "btn-outline")])
           + image_text("Washed, dried and folded with care",
                        "<p>We wash, dry and neatly fold every order for you. If you have any specific instructions, just ask and we will take them into account.</p>",
-                       "interior-tables.jpg", alt="Folding tables at Tamarac Laundromart", tone="tone-soft")
+                       "front-counter.jpg", alt="Front counter where wash &amp; fold orders are dropped off and picked up", tone="tone-soft")
           + gallery("Sorted, washed and folded", [("folded.jpg", "Folded laundry"), ("interior-tables.jpg", "Folding tables at Tamarac Laundromart"),
                                                   ("washers-row.jpg", "Washers at Tamarac Laundromart"), ("interior-dryers.jpg", "Dryers at Tamarac Laundromart")])
           # "At a glance" list: edit the wording in site.json > policies; layout is .glance in styles.css
@@ -967,12 +972,12 @@ def build_pages():
                           "interior-center.jpg", alt="Rows of washers at Tamarac Laundromart")
              + image_text("What we care about",
                           "<ul class='check-list'><li>A spotless, well-lit, comfortable store</li><li>Machines that work, every time</li><li>Careful handling of every order</li><li>Friendly, helpful service</li></ul>",
-                          "washers-row.jpg", reverse=True, tone="tone-soft", alt="Washers at Tamarac Laundromart")
+                          "lounge-seating.jpg", reverse=True, tone="tone-soft", alt="Customer lounge at Tamarac Laundromart")
              + service_cards("How we can help")
              + latest_posts())
     add("/about-us/", "About Us", f"Learn about {NAME_T()}, a laundromat in {CITY_T()}.", about)
 
-    contact = (hero("Contact Us", "Questions about our services or an order? We are happy to help.", "interior-entrance.jpg")
+    contact = (hero("Contact Us", "Questions about our services or an order? We are happy to help.", "front-counter-2.jpg")
                + form_section("Still have questions?", "Get in touch", contact_form(),
                               f"<p>Send us a message and we will reply as soon as we can, or call us at <a href='{tel_href()}'>{need(B['phone'], 'Phone')}</a>.</p>"
                               + (f"<p>Email: <a href='mailto:{esc(B['email'])}'>{esc(B['email'])}</a></p>" if B['email'] else ""))
